@@ -28,14 +28,16 @@
         /// </summary>
         private void InitializeComponent()
         {
+            components = new System.ComponentModel.Container();
             progressBar1 = new ProgressBar();
             label1 = new Label();
             numericUpDown1 = new NumericUpDown();
-            button1 = new Button();
             radioButton1 = new RadioButton();
             radioButton2 = new RadioButton();
             checkBox1 = new CheckBox();
             label2 = new Label();
+            button1 = new Button();
+            timer1 = new System.Windows.Forms.Timer(components);
             ((System.ComponentModel.ISupportInitialize)numericUpDown1).BeginInit();
             SuspendLayout();
             // 
@@ -62,16 +64,7 @@
             numericUpDown1.Name = "numericUpDown1";
             numericUpDown1.Size = new Size(120, 23);
             numericUpDown1.TabIndex = 4;
-            numericUpDown1.Value = new decimal(new int[] { 1, 0, 0, 0 });
-            // 
-            // button1
-            // 
-            button1.Location = new Point(52, 330);
-            button1.Name = "button1";
-            button1.Size = new Size(201, 23);
-            button1.TabIndex = 6;
-            button1.Text = "Start guarding";
-            button1.UseVisualStyleBackColor = true;
+            numericUpDown1.Value = new decimal(new int[] { 3, 0, 0, 0 });
             // 
             // radioButton1
             // 
@@ -114,19 +107,35 @@
             label2.TabIndex = 10;
             label2.Text = "Idle: ";
             // 
+            // button1
+            // 
+            button1.Location = new Point(89, 335);
+            button1.Name = "button1";
+            button1.Size = new Size(139, 23);
+            button1.TabIndex = 11;
+            button1.Text = "Start guarding";
+            button1.UseVisualStyleBackColor = true;
+            button1.Click += button1_Click_1;
+            // 
+            // timer1
+            // 
+            timer1.Interval = 1000;
+            timer1.Tick += timer1_Tick_1;
+            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(299, 453);
+            Controls.Add(button1);
             Controls.Add(label2);
             Controls.Add(checkBox1);
             Controls.Add(radioButton2);
             Controls.Add(radioButton1);
-            Controls.Add(button1);
             Controls.Add(numericUpDown1);
             Controls.Add(label1);
             Controls.Add(progressBar1);
+            FormBorderStyle = FormBorderStyle.FixedSingle;
             Name = "Form1";
             Text = "Form1";
             ((System.ComponentModel.ISupportInitialize)numericUpDown1).EndInit();
@@ -139,10 +148,11 @@
         private ProgressBar progressBar1;
         private Label label1;
         private NumericUpDown numericUpDown1;
-        private Button button1;
         private RadioButton radioButton1;
         private RadioButton radioButton2;
         private CheckBox checkBox1;
         private Label label2;
+        private Button button1;
+        private System.Windows.Forms.Timer timer1;
     }
 }
