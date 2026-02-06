@@ -29,6 +29,7 @@
         private void InitializeComponent()
         {
             components = new System.ComponentModel.Container();
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Form1));
             progressBar1 = new ProgressBar();
             label1 = new Label();
             numericUpDown1 = new NumericUpDown();
@@ -38,6 +39,7 @@
             label2 = new Label();
             button1 = new Button();
             timer1 = new System.Windows.Forms.Timer(components);
+            notifyIcon1 = new NotifyIcon(components);
             ((System.ComponentModel.ISupportInitialize)numericUpDown1).BeginInit();
             SuspendLayout();
             // 
@@ -122,6 +124,11 @@
             timer1.Interval = 1000;
             timer1.Tick += timer1_Tick_1;
             // 
+            // notifyIcon1
+            // 
+            notifyIcon1.Icon = (Icon)resources.GetObject("notifyIcon1.Icon");
+            notifyIcon1.Text = "notifyIcon1";
+            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -154,5 +161,6 @@
         private Label label2;
         private Button button1;
         private System.Windows.Forms.Timer timer1;
+        private NotifyIcon notifyIcon1;
     }
 }
